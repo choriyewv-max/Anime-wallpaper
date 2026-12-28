@@ -21,7 +21,11 @@ if (USE_SQLITE) {
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '970720526';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
+if (!ADMIN_PASSWORD) {
+  console.error('Set the ADMIN_PASSWORD environment variable');
+  process.exit(1);
+}
 
 const UPLOADS_DIR = path.join(__dirname, 'uploads');
 
@@ -691,5 +695,4 @@ app.listen(PORT, () => {
   console.log(`\n🎨 Anime Wallpapers server running at http://localhost:${PORT}`);
   console.log(`📱 Visit http://localhost:${PORT} for the gallery`);
   console.log(`⚙️  Visit http://localhost:${PORT}/admin for admin panel`);
-  console.log(`🔑 Default admin password: ${ADMIN_PASSWORD}\n`);
 });
